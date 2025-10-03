@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIワークフロー構築術｜ウェイティングリスト登録（B案）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f5f7ff',
+              100: '#e4e8ff',
+              200: '#c7ccff',
+              300: '#a0a8ff',
+              400: '#7b86f8',
+              500: '#5c68ec',
+              600: '#454fcc',
+              700: '#333c9c',
+              800: '#22296d',
+              900: '#131a43'
+            },
+            accent: {
+              50: '#ffe9f1',
+              100: '#ffc8df',
+              200: '#ff9ec3',
+              300: '#ff6ba4',
+              400: '#f94b8f',
+              500: '#e83378',
+              600: '#c42364',
+              700: '#98164d',
+              800: '#6d0c36',
+              900: '#440620'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            hero: '0 45px 110px -50px rgba(34,41,109,0.55)',
+            card: '0 30px 60px -40px rgba(17,24,39,0.5)'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-brand-50 font-sans text-slate-800">
+  <header class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-800 via-brand-600 to-accent-400"></div>
+    <div class="absolute inset-0 opacity-45" style="background: radial-gradient(circle at 15% 25%, rgba(255,255,255,0.4) 0%, transparent 60%), radial-gradient(circle at 85% 75%, rgba(255,255,255,0.25) 0%, transparent 65%);"></div>
+    <div class="relative mx-auto max-w-6xl px-6 pb-20 pt-16 sm:px-10">
+      <div class="grid gap-10 rounded-[36px] bg-white/95 p-8 shadow-hero backdrop-blur-lg md:grid-cols-[1.15fr_0.9fr] lg:p-14">
+        <div class="flex flex-col gap-8">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-brand-100 px-4 py-2 text-xs font-semibold tracking-wide text-brand-700">ROIを証明したい担当者へ</span>
+            <h1 class="mt-6 text-[42px] font-bold leading-tight text-slate-900 md:text-[46px]">AIは「おもちゃ」じゃない。「エンジン」だ。<br><span class="text-brand-600">あなたの業務を劇的に効率化する『AIワークフロー構築術』を完全公開。</span></h1>
+            <p class="mt-4 text-lg leading-relaxed text-slate-600">点の改善ではなく、業務の基幹にAIを組み込む。動画＋テンプレートで、チーム全体が回せるエンジンをつくります。</p>
+          </div>
+          <div class="grid gap-3 text-base text-slate-700 sm:grid-cols-3">
+            <div class="rounded-3xl bg-brand-50/80 p-5 shadow-sm">
+              <p class="text-4xl font-bold text-brand-600">▲95%</p>
+              <p class="mt-1 text-sm text-slate-500">週次レポート工数</p>
+            </div>
+            <div class="rounded-3xl bg-brand-50/80 p-5 shadow-sm">
+              <p class="text-4xl font-bold text-brand-600">3→1日</p>
+              <p class="mt-1 text-sm text-slate-500">キャンペーン準備</p>
+            </div>
+            <div class="rounded-3xl bg-brand-50/80 p-5 shadow-sm">
+              <p class="text-4xl font-bold text-brand-600">+60%</p>
+              <p class="mt-1 text-sm text-slate-500">リードタッチ率</p>
+            </div>
+          </div>
+          <form class="grid gap-4 rounded-[28px] bg-slate-900/5 p-5 sm:grid-cols-[1fr_auto]" action="#" method="POST">
+            <div class="flex flex-col gap-2">
+              <label class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500" for="email">メールアドレス</label>
+              <input id="email" name="email" type="email" required placeholder="work@example.com" class="w-full rounded-2xl border border-slate-200 bg-white px-5 py-5 text-base text-slate-800 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-200" />
+            </div>
+            <button type="submit" class="flex h-full items-center justify-center rounded-2xl bg-gradient-to-r from-accent-500 via-accent-400 to-accent-300 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-accent-500/30 transition hover:-translate-y-0.5 hover:shadow-accent-500/50">私の業務効率を最大化する</button>
+            <p class="sm:col-span-2 text-xs text-slate-500">リリース48時間前に優先案内。特典テンプレ＆資料のリンクも同時送付。解除は1クリック。</p>
+          </form>
+        </div>
+        <aside class="relative flex items-center justify-center">
+          <div class="absolute inset-x-8 bottom-12 h-5 rounded-full bg-slate-200/80 blur-lg"></div>
+          <div class="relative w-full max-w-sm rounded-[30px] border border-white bg-gradient-to-b from-white to-brand-50 p-8 shadow-card">
+            <div class="aspect-[3/4] w-full rounded-[26px] border border-slate-200 bg-gradient-to-br from-brand-100 via-white to-accent-100 p-8">
+              <div class="flex h-full flex-col justify-between">
+                <div class="space-y-5">
+                  <span class="inline-flex items-center rounded-full bg-brand-100 px-4 py-1.5 text-xs font-semibold text-brand-600">動画＋テンプレート</span>
+                  <h2 class="text-xl font-bold text-slate-900">AI Workflow Engine Playbook</h2>
+                  <ul class="space-y-2 text-sm text-slate-600">
+                    <li>・120分モジュール動画</li>
+                    <li>・自動化テンプレ7本</li>
+                    <li>・ROI/稟議資料キット</li>
+                  </ul>
+                </div>
+                <div class="grid gap-3 text-xs text-slate-500">
+                  <div class="rounded-xl bg-white/80 px-4 py-3">業務要件ヒアリングシート</div>
+                  <div class="rounded-xl bg-white/80 px-4 py-3">90日運用チェックリスト</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl space-y-20 px-6 py-20 sm:px-10">
+    <section class="space-y-10">
+      <div>
+        <h2 class="text-3xl font-bold text-slate-900">現場でAIが回らないのは「エンジン設計」が欠けているから。</h2>
+        <p class="mt-4 text-lg text-slate-600">プロンプト学習で止まっていませんか？100社超のBtoB支援で見えた、共通の4課題です。</p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="rounded-3xl bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-slate-900">再現できない</h3>
+          <p class="mt-2 text-base text-slate-600">個人の工夫頼みで、チームに展開できない。</p>
+        </article>
+        <article class="rounded-3xl bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-slate-900">二度手間が続く</h3>
+          <p class="mt-2 text-base text-slate-600">AIの出力を直す時間が積み上がり、生産性が下がる。</p>
+        </article>
+        <article class="rounded-3xl bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-slate-900">ワークフローが断絶</h3>
+          <p class="mt-2 text-base text-slate-600">既存ツールと繋がらず、成果物が孤立する。</p>
+        </article>
+        <article class="rounded-3xl bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-slate-900">投資判断が曖昧</h3>
+          <p class="mt-2 text-base text-slate-600">ROI指標が用意できず、稟議が進まない。</p>
+        </article>
+      </div>
+      <p class="text-lg font-semibold text-brand-700">課題は「AIの能力」ではなく、「回すための設計書」がなかったこと。</p>
+    </section>
+
+    <section class="grid gap-10 rounded-[32px] bg-white p-10 shadow-card lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="space-y-6">
+        <h2 class="text-3xl font-bold text-slate-900">解決策は、仕組み化されたAIワークフロー。</h2>
+        <p class="text-lg text-slate-600">テンプレと自動化レシピで、データ収集からアウトプット、共有までを一本に繋げます。</p>
+        <ul class="space-y-5 text-base text-slate-600">
+          <li class="flex gap-4"><span class="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-600">1</span><div><p class="font-semibold text-slate-900">職種別ワークフローセット</p><p class="mt-1">マーケ、セールス、CSの稼働シナリオをフローチャート化。</p></div></li>
+          <li class="flex gap-4"><span class="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-600">2</span><div><p class="font-semibold text-slate-900">インポート即稼働テンプレ</p><p class="mt-1">Zapier / Make / Notion連携をプリセット。変数を入れるだけで起動。</p></div></li>
+          <li class="flex gap-4"><span class="mt-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-600">3</span><div><p class="font-semibold text-slate-900">ROI・稟議資料パック</p><p class="mt-1">削減時間・KPIを自動集計し、会議資料にそのまま貼れるフォーマット。</p></div></li>
+        </ul>
+      </div>
+      <div class="space-y-6">
+        <h3 class="text-xl font-semibold text-slate-900">エンジン構築インフォグラフィック</h3>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 rounded-3xl bg-gradient-to-r from-brand-600/90 to-brand-400/80 p-5 text-white">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-xl font-bold">Stage 1</div>
+            <div>
+              <p class="text-lg font-semibold">入力設計</p>
+              <p class="text-sm opacity-80">データソースと条件をテンプレで統一</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 rounded-3xl bg-gradient-to-r from-brand-500/90 to-accent-400/80 p-5 text-white">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-xl font-bold">Stage 2</div>
+            <div>
+              <p class="text-lg font-semibold">AI処理</p>
+              <p class="text-sm opacity-80">構造化プロンプトでアウトプットを固定化</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 rounded-3xl bg-gradient-to-r from-accent-400/90 to-accent-500/80 p-5 text-white">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-xl font-bold">Stage 3</div>
+            <div>
+              <p class="text-lg font-semibold">配信＆検証</p>
+              <p class="text-sm opacity-80">Slack通知とダッシュボードで結果を共有</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-10">
+      <h2 class="text-3xl font-bold text-slate-900">KPIで語れる成果を手に入れる</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-3xl bg-white p-6 shadow-md">
+          <p class="text-5xl font-bold text-brand-600">▲5h</p>
+          <p class="mt-3 text-lg font-semibold text-slate-900">週次レポート時間</p>
+          <p class="mt-2 text-base text-slate-600">データ収集と要約を自動化し、レビューに集中。</p>
+        </div>
+        <div class="rounded-3xl bg-white p-6 shadow-md">
+          <p class="text-5xl font-bold text-brand-600">+60%</p>
+          <p class="mt-3 text-lg font-semibold text-slate-900">リードフォロー</p>
+          <p class="mt-2 text-base text-slate-600">AIシナリオが24時間稼働し、タッチ率を底上げ。</p>
+        </div>
+        <div class="rounded-3xl bg-white p-6 shadow-md">
+          <p class="text-5xl font-bold text-brand-600">1/3</p>
+          <p class="mt-3 text-lg font-semibold text-slate-900">企画リードタイム</p>
+          <p class="mt-2 text-base text-slate-600">初稿生成を自動化し、意思決定を加速。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid gap-8 rounded-[32px] bg-white p-10 shadow-card lg:grid-cols-[1fr_1fr]">
+      <div>
+        <h2 class="text-3xl font-bold text-slate-900">差別化は「再現性」と「社内展開の速さ」。</h2>
+        <p class="mt-4 text-lg text-slate-600">テンプレと設計書が揃っているので、部署をまたいでも同じクオリティで運用できます。</p>
+      </div>
+      <div class="grid gap-4 text-base text-slate-600">
+        <div class="flex items-center gap-3 rounded-3xl bg-brand-50/80 px-5 py-4">
+          <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-500 text-lg font-semibold text-white">Map</span>
+          <p>責任分担とチェックフローを一覧化。</p>
+        </div>
+        <div class="flex items-center gap-3 rounded-3xl bg-brand-50/80 px-5 py-4">
+          <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-500 text-lg font-semibold text-white">Build</span>
+          <p>ツール別テンプレ7種で短時間導入。</p>
+        </div>
+        <div class="flex items-center gap-3 rounded-3xl bg-brand-50/80 px-5 py-4">
+          <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-500 text-lg font-semibold text-white">Report</span>
+          <p>経営報告セットでROIを即提示。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-3xl font-bold text-slate-900">よくある質問</h2>
+      <div class="space-y-4 text-base text-slate-600">
+        <details class="rounded-3xl bg-white px-6 py-5 shadow-sm">
+          <summary class="cursor-pointer list-none text-lg font-semibold text-slate-900">どの規模の企業に向いていますか？</summary>
+          <p class="mt-3">従業員30〜500名の成長企業を中心に設計していますが、部門横断でAI導入を進めたい企業であれば活用できます。</p>
+        </details>
+        <details class="rounded-3xl bg-white px-6 py-5 shadow-sm">
+          <summary class="cursor-pointer list-none text-lg font-semibold text-slate-900">必要なスキルは？</summary>
+          <p class="mt-3">ノーコードツールの基本操作とGoogle Workspaceが扱えれば十分です。手順を動画で解説します。</p>
+        </details>
+        <details class="rounded-3xl bg-white px-6 py-5 shadow-sm">
+          <summary class="cursor-pointer list-none text-lg font-semibold text-slate-900">テンプレの更新は届きますか？</summary>
+          <p class="mt-3">アップデート時には登録メール宛に最新版と変更点サマリをお届けします。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-800 via-brand-600 to-accent-500"></div>
+    <div class="absolute inset-0 opacity-40" style="background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.35) 0%, transparent 55%), radial-gradient(circle at 85% 80%, rgba(255,255,255,0.25) 0%, transparent 60%);"></div>
+    <div class="relative mx-auto max-w-5xl px-6 py-16 sm:px-10">
+      <div class="grid gap-10 rounded-[32px] bg-white/95 p-10 shadow-hero backdrop-blur-md md:grid-cols-[1.1fr_0.9fr] md:items-center">
+        <div class="space-y-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-600">Waiting List Special</p>
+          <h2 class="text-3xl font-bold text-slate-900">完成前テンプレとQ&Aウェビナーを先着配布。</h2>
+          <ul class="grid gap-3 text-base text-slate-600 md:grid-cols-2">
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-accent-400"></span>AIレポート生成フロー（Zapier）</li>
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-accent-400"></span>営業・マーケ連携ハンドオフテンプレ</li>
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-accent-400"></span>ROI計算＆稟議資料セット</li>
+            <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-accent-400"></span>限定ウェビナー「AI運用最適化Q&A」</li>
+          </ul>
+        </div>
+        <form class="grid gap-4 rounded-3xl bg-white p-8 shadow-card" action="#" method="POST">
+          <div class="flex flex-col gap-2">
+            <label class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500" for="footer-email">メールアドレス</label>
+            <input id="footer-email" name="email" type="email" required placeholder="business@example.com" class="w-full rounded-2xl border border-slate-200 bg-white px-5 py-5 text-base text-slate-800 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-200" />
+          </div>
+          <button type="submit" class="flex items-center justify-center rounded-2xl bg-gradient-to-r from-accent-500 via-accent-400 to-accent-300 px-6 py-4 text-base font-semibold text-white shadow-xl shadow-accent-500/30 transition hover:-translate-y-0.5 hover:shadow-accent-500/50">私の業務効率を最大化する</button>
+          <p class="text-xs text-slate-500">特典はアップデートのたびに配信。登録解除はメールのリンクから可能です。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-brand-50 py-10">
+    <div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-semibold text-slate-700">AI Workflow Lab</p>
+      <p>© 2024 AI Workflow Lab. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a href="#" class="transition hover:text-slate-700">プライバシーポリシー</a>
+        <a href="#" class="transition hover:text-slate-700">お問い合わせ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
